@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo da Forca</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fce4ec;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #c2185b;
+    }
+    .word {
+      font-size: 32px;
+      letter-spacing: 10px;
+      margin: 20px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    .message {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎯 Jogo da Forca</h1>
+
+<div id="setup">
+  <p>Digite a palavra secreta:</p>
+  <input type="password" id="secretWord">
+  <button onclick="startGame()">Iniciar jogo</button>
+</div>
+
+<div id="game" style="display:none;">
+  <div class="word" id="displayWord"></div>
+  <input type="text" id="letter" maxlength="1">
+  <button onclick="guess()">Tentar</button>
+  <p>Erros: <span id="errors">0</span></p>
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+  let word = "";
+  let guessed = [];
+  let errors = 0;
+
+  function startGame() {
+    word = document.getElementById("secretWord").value.toUpperCase();
+    if (!word) return;
+
+    guessed = [];
+    errors = 0;
+    document.getElementById("errors").innerText = errors;
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    updateDisplay();
+  }
+
+  function updateDisplay() {
+    let display = word.split("").map(l => guessed.includes(l) ? l : "_").join(" ");
+    document.getElementById("displayWord").innerText = display;
+
+    if (!display.includes("_")) {
+      document.getElementById("message").innerText = "🎉 Parabéns! Você acertou!";
+    }
+  }
+
+  function guess() {
+    let letter = document.getElementById("letter").value.toUpperCase();
+    document.getElementById("letter").value = "";
+
+    if (!letter || guessed.includes(letter)) return;
+
+    guessed.push(letter);
+
+    if (!word.includes(letter)) {
+      errors++;
+      document.getElementById("errors").innerText = errors;
+      if (errors >= 6) {
+        document.getElementById("message").innerText = "💀 Você perdeu! A palavra era: " + word;
+      }
+    }
+
+    updateDisplay();
+  }
+</script>
+
+</body>
+</html>
